@@ -1,0 +1,98 @@
+<div class="resume-upload-container">
+  <h2>Resume Upload</h2>
+
+  <!-- Job Selection -->
+  <mat-form-field appearance="outline" class="job-select">
+    <mat-label>Select Job</mat-label>
+    <mat-select [(value)]="selectedJobId">
+      @for (job of jobs(); track job.id) {
+        <mat-option [value]="job.id">{{ job.title }} - {{ job.department }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Upload Zone -->
+  <mat-card
+    class="upload-zone"
+    [class.drag-over]="isDragOver()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    role="region"
+    aria-label="File upload zone"
+  >
+    <div class="upload-content">
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <p class="upload-text">Drag and drop resume files here</p>
+      <p class="upload-subtext">Supported formats: PDF, DOC, DOCX</p>
+      <button mat-raised-button color="primary" (click)="fileInput.click()">
+        <mat-icon>attach_file</mat-icon> Browse Files
+      </button>
+      <input
+        #fileInput
+        type="file"
+        multiple
+        accept=".pdf,.doc,.docx"
+        (change)="onFileSelected($event)"
+        hidden
+        aria-label="Select resume files"
+      />
+    </div>
+  </mat-card>
+
+  <!-- Upload Status Summary -->
+  @if (files().length > 0) {
+    <div class="upload-summary">
+      <span>Total: {{ files().length }}</span>
+      <span class="success">Success: {{ successCount }}</span>
+      <span class="pending">Pending: {{ pendingCount }}</span>
+      <span class="failed">Failed: {{ failedCount }}</span>
+      <button mat-raised-button color="primary" (click)="uploadAll()" [disabled]="pendingCount === 0 || !selectedJobId">
+        Upload All ({{ pendingCount }})
+      </button>
+    </div>
+
+    <!-- File List -->
+    <mat-card class="file-list-card">
+      @for (item of files(); track item.file.name; let i = $index) {
+        <div class="file-item" [class.success]="item.status === UploadStatus.Success" [class.failed]="item.status === UploadStatus.Failed">
+          <mat-icon class="file-type-icon">
+            {{ item.file.type.includes('pdf') ? 'picture_as_pdf' : 'description' }}
+          </mat-icon>
+
+          <div class="file-info">
+            <span class="file-name">{{ item.file.name }}</span>
+            <span class="file-size">{{ (item.file.size / 1024 / 1024).toFixed(2) }} MB</span>
+            @if (item.status === UploadStatus.Uploading) {
+              <mat-progress-bar mode="determinate" [value]="item.progress"></mat-progress-bar>
+            }
+            @if (item.errorMessage) {
+              <span class="error-text">{{ item.errorMessage }}</span>
+            }
+          </div>
+
+          <div class="file-actions">
+            @switch (item.status) {
+              @case (UploadStatus.Success) {
+                <mat-icon class="status-icon success-icon">check_circle</mat-icon>
+              }
+              @case (UploadStatus.Failed) {
+                <button mat-icon-button (click)="retryUpload(item)" aria-label="Retry upload">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+              }
+              @case (UploadStatus.Uploading) {
+                <span class="progress-text">{{ item.progress }}%</span>
+              }
+              @default {
+                <button mat-icon-button (click)="removeFile(i)" aria-label="Remove file">
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+            }
+          </div>
+        </div>
+      }
+    </mat-card>
+  }
+</div>

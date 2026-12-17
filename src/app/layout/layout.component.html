@@ -1,0 +1,109 @@
+<div class="layout-container">
+  <!-- Global Loading Indicator -->
+  @if (loadingService.loading) {
+    <mat-progress-bar mode="indeterminate" class="global-loader" aria-label="Loading"></mat-progress-bar>
+  }
+
+  <!-- Top Toolbar -->
+  <mat-toolbar class="toolbar">
+    <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle navigation menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <span class="app-title">ATS Platform</span>
+
+    <!-- Global Search -->
+    <div class="search-container">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input
+        type="text"
+        placeholder="Search candidates, jobs, interviewers..."
+        (input)="onSearch($event)"
+        (blur)="showSearchResults.set(false)"
+        class="search-input"
+        aria-label="Global search"
+      />
+      @if (showSearchResults()) {
+        <div class="search-results" role="listbox">
+          @for (result of searchResults(); track result.id) {
+            <div
+              class="search-result-item"
+              role="option"
+              (mousedown)="navigateToResult(result)"
+            >
+              <mat-icon>{{ result.type === 'candidate' ? 'person' : result.type === 'job' ? 'work' : 'person_outline' }}</mat-icon>
+              <div class="result-text">
+                <span class="result-title">{{ result.title }}</span>
+                <span class="result-subtitle">{{ result.subtitle }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <span class="spacer"></span>
+
+    <!-- Notifications -->
+    <button
+      mat-icon-button
+      [matBadge]="notificationService.unreadCount() > 0 ? notificationService.unreadCount().toString() : ''"
+      matBadgeColor="accent"
+      matBadgeSize="small"
+      [matBadgeHidden]="notificationService.unreadCount() === 0"
+      routerLink="/notifications"
+      aria-label="Notifications"
+    >
+      <mat-icon>notifications</mat-icon>
+    </button>
+
+    <!-- User Menu -->
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <div class="user-info" mat-menu-item disabled>
+        <span>{{ authService.user()?.firstName }} {{ authService.user()?.lastName }}</span>
+        <small>{{ authService.user()?.role }}</small>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item routerLink="/profile">
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+
+  <!-- Sidenav + Content -->
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav
+      #sidenav
+      [mode]="isMobile() ? 'over' : 'side'"
+      [opened]="sidenavOpened()"
+      class="sidenav"
+      role="navigation"
+    >
+      <mat-nav-list>
+        @for (item of visibleNavItems; track item.route) {
+          <a
+            mat-list-item
+            [routerLink]="item.route"
+            routerLinkActive="active-link"
+            (click)="isMobile() ? sidenav.close() : null"
+          >
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

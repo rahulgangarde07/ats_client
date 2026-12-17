@@ -1,0 +1,7 @@
+.schedule-container {
+  max-width: 700px;
+  h2 { margin-bottom: 24px; font-size: 24px; font-weight: 500; }
+}
+.form-row { display: flex; gap: 16px; flex-wrap: wrap; mat-form-field { flex: 1; min-width: 200px; } }
+.full-width { width: 100%; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }

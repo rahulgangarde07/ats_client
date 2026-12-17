@@ -1,0 +1,106 @@
+<div class="feedback-container">
+  <h2>Interview Feedback</h2>
+
+  @if (interview(); as i) {
+    <p>Candidate: <strong>{{ i.candidateName }}</strong> | Round: <strong>{{ i.round }}</strong></p>
+  }
+
+  @if (submitted() && feedbackResult(); as result) {
+    <mat-card class="result-card">
+      <div class="result-score">{{ result.feedback.overallScore }}%</div>
+      <div class="next-action">Next Action: {{ result.nextAction }}</div>
+      @if (result.nextRound) {
+        <p>Next Round: {{ result.nextRound }}</p>
+      }
+      <button mat-raised-button color="primary" routerLink="/interviews" style="margin-top: 16px;">
+        Back to Interviews
+      </button>
+    </mat-card>
+  } @else {
+    <mat-card>
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Score Sliders -->
+          <div class="slider-row">
+            <span class="slider-label">Technical Skills</span>
+            <mat-slider min="0" max="100" step="5" discrete>
+              <input matSliderThumb formControlName="technicalSkills" />
+            </mat-slider>
+            <span class="slider-value">{{ form.get('technicalSkills')?.value }}</span>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Problem Solving</span>
+            <mat-slider min="0" max="100" step="5" discrete>
+              <input matSliderThumb formControlName="problemSolving" />
+            </mat-slider>
+            <span class="slider-value">{{ form.get('problemSolving')?.value }}</span>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Communication</span>
+            <mat-slider min="0" max="100" step="5" discrete>
+              <input matSliderThumb formControlName="communication" />
+            </mat-slider>
+            <span class="slider-value">{{ form.get('communication')?.value }}</span>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Coding Skills</span>
+            <mat-slider min="0" max="100" step="5" discrete>
+              <input matSliderThumb formControlName="codingSkills" />
+            </mat-slider>
+            <span class="slider-value">{{ form.get('codingSkills')?.value }}</span>
+          </div>
+
+          <div class="slider-row">
+            <span class="slider-label">Domain Knowledge</span>
+            <mat-slider min="0" max="100" step="5" discrete>
+              <input matSliderThumb formControlName="domainKnowledge" />
+            </mat-slider>
+            <span class="slider-value">{{ form.get('domainKnowledge')?.value }}</span>
+          </div>
+
+          <!-- Calculated Score -->
+          <div class="calculated-score">
+            <div class="score-value">{{ calculatedScore }}%</div>
+            <span class="score-label">Calculated Overall Score</span>
+          </div>
+
+          <!-- Text Fields -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Strengths</mat-label>
+            <textarea matInput formControlName="strengths" rows="3" placeholder="Key strengths..."></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Weaknesses</mat-label>
+            <textarea matInput formControlName="weaknesses" rows="3" placeholder="Areas of improvement..."></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Recommendation</mat-label>
+            <mat-select formControlName="recommendation">
+              <mat-option [value]="Recommendation.StrongHire">Strong Hire</mat-option>
+              <mat-option [value]="Recommendation.Hire">Hire</mat-option>
+              <mat-option [value]="Recommendation.Hold">Hold</mat-option>
+              <mat-option [value]="Recommendation.Reject">Reject</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Additional Comments</mat-label>
+            <textarea matInput formControlName="additionalComments" rows="3"></textarea>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-button routerLink="/interviews" type="button">Cancel</button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="isLoading()">
+              Submit Feedback
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

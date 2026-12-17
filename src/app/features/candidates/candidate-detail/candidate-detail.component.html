@@ -1,0 +1,168 @@
+@if (candidate(); as c) {
+<div class="candidate-detail-container">
+  <div class="page-header">
+    <h2>{{ c.name }}</h2>
+    <div class="actions">
+      <button mat-raised-button color="primary" [routerLink]="['/interviews']" [queryParams]="{candidateId: c.id}">
+        <mat-icon>event</mat-icon> Schedule Interview
+      </button>
+    </div>
+  </div>
+
+  <mat-tab-group>
+    <!-- Candidate Info Tab -->
+    <mat-tab label="Information">
+      <div class="tab-content">
+        <mat-card>
+          <mat-card-content>
+            <div class="info-grid">
+              <div class="info-item">
+                <mat-icon>email</mat-icon>
+                <div>
+                  <span class="label">Email</span>
+                  <span class="value">{{ c.email }}</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>phone</mat-icon>
+                <div>
+                  <span class="label">Phone</span>
+                  <span class="value">{{ c.phone || 'N/A' }}</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>location_on</mat-icon>
+                <div>
+                  <span class="label">Location</span>
+                  <span class="value">{{ c.location || 'N/A' }}</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>work</mat-icon>
+                <div>
+                  <span class="label">Experience</span>
+                  <span class="value">{{ c.experience }} years</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>person</mat-icon>
+                <div>
+                  <span class="label">Current Role</span>
+                  <span class="value">{{ c.currentRole || 'N/A' }}</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <mat-icon>event</mat-icon>
+                <div>
+                  <span class="label">Applied Date</span>
+                  <span class="value">{{ c.appliedDate | date:'mediumDate' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <mat-divider class="divider"></mat-divider>
+
+            <h3>Skills</h3>
+            <mat-chip-set aria-label="Candidate skills">
+              @for (skill of c.skills; track skill) {
+                <mat-chip>{{ skill }}</mat-chip>
+              }
+            </mat-chip-set>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <!-- AI Analysis Tab -->
+    <mat-tab label="AI Analysis">
+      <div class="tab-content">
+        @if (analysis(); as a) {
+          <mat-card>
+            <mat-card-content>
+              <div class="score-header">
+                <h3>Overall Match Score</h3>
+                <span class="overall-score" [style.color]="a.overallMatch >= 80 ? '#4caf50' : a.overallMatch >= 60 ? '#ff9800' : '#f44336'">
+                  {{ a.overallMatch }}%
+                </span>
+              </div>
+
+              <div class="score-breakdown">
+                <div class="score-item">
+                  <span class="score-label">Skills Match</span>
+                  <mat-progress-bar mode="determinate" [value]="a.skillMatch" color="primary"></mat-progress-bar>
+                  <span class="score-value">{{ a.skillMatch }}%</span>
+                </div>
+                <div class="score-item">
+                  <span class="score-label">Experience Match</span>
+                  <mat-progress-bar mode="determinate" [value]="a.experienceMatch" color="accent"></mat-progress-bar>
+                  <span class="score-value">{{ a.experienceMatch }}%</span>
+                </div>
+                <div class="score-item">
+                  <span class="score-label">Semantic Match</span>
+                  <mat-progress-bar mode="determinate" [value]="a.semanticMatch" color="primary"></mat-progress-bar>
+                  <span class="score-value">{{ a.semanticMatch }}%</span>
+                </div>
+              </div>
+
+              <mat-divider class="divider"></mat-divider>
+
+              <h3>Matching Skills</h3>
+              <mat-chip-set aria-label="Matching skills">
+                @for (skill of a.matchingSkills; track skill) {
+                  <mat-chip highlighted>{{ skill }}</mat-chip>
+                }
+              </mat-chip-set>
+
+              <h3>Missing Skills</h3>
+              <mat-chip-set aria-label="Missing skills">
+                @for (skill of a.missingSkills; track skill) {
+                  <mat-chip>{{ skill }}</mat-chip>
+                }
+              </mat-chip-set>
+
+              <mat-divider class="divider"></mat-divider>
+
+              <h3>AI Summary</h3>
+              <p class="ai-summary">{{ a.aiSummary }}</p>
+
+              <h3>Recommendation</h3>
+              <p class="recommendation">{{ a.recommendation }}</p>
+            </mat-card-content>
+          </mat-card>
+        } @else {
+          <mat-card>
+            <mat-card-content>
+              <p>No AI analysis available for this candidate yet.</p>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </mat-tab>
+
+    <!-- Timeline Tab -->
+    <mat-tab label="Timeline">
+      <div class="tab-content">
+        <mat-card>
+          <mat-card-content>
+            <div class="timeline">
+              @for (entry of timeline(); track entry.id) {
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-action">{{ entry.action }}</span>
+                      <span class="timeline-date">{{ entry.timestamp | date:'medium' }}</span>
+                    </div>
+                    <p class="timeline-description">{{ entry.description }}</p>
+                    <span class="timeline-user">by {{ entry.performedBy }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+}

@@ -1,0 +1,101 @@
+.analysis-container {
+  h2 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    font-weight: 500;
+  }
+}
+
+.filter-card {
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.filters-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.analysis-card {
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+
+  .candidate-info {
+    h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      gap: 12px;
+    }
+  }
+
+  .score-badge {
+    font-size: 24px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+  }
+}
+
+.score-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+
+  .score-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .score-label {
+      min-width: 130px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    mat-progress-bar {
+      flex: 1;
+    }
+
+    .score-value {
+      min-width: 45px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  }
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 12px 0 8px;
+  color: #444;
+}
+
+.ai-summary, .recommendation {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}

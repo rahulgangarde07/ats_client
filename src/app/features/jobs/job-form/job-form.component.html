@@ -1,0 +1,169 @@
+<div class="job-form-container">
+  <div class="page-header">
+    <h2>{{ isEditMode() ? 'Edit Job' : 'Create Job' }}</h2>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Job Title</mat-label>
+            <input matInput formControlName="title" placeholder="e.g., Senior Angular Developer" />
+            @if (form.get('title')?.hasError('required') && form.get('title')?.touched) {
+              <mat-error>Job title is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Department / Domain</mat-label>
+            <mat-select formControlName="department">
+              @for (dept of departments; track dept) {
+                <mat-option [value]="dept">{{ dept }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Experience</mat-label>
+            <input matInput formControlName="experience" placeholder="e.g., 5-8 years" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" placeholder="e.g., Bangalore, Remote" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Employment Type</mat-label>
+            <mat-select formControlName="employmentType">
+              @for (type of employmentTypes; track type) {
+                <mat-option [value]="type">{{ type }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Job Description</mat-label>
+          <textarea matInput formControlName="description" rows="6" placeholder="Describe the role..."></textarea>
+        </mat-form-field>
+
+        <!-- Required Skills -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Required Skills</mat-label>
+          <mat-chip-grid #requiredChipGrid aria-label="Required skills">
+            @for (skill of requiredSkills; track skill) {
+              <mat-chip-row (removed)="removeSkill(skill, 'required')">
+                {{ skill }}
+                <button matChipRemove aria-label="Remove skill">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+          </mat-chip-grid>
+          <input
+            placeholder="Add required skill..."
+            [matChipInputFor]="requiredChipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeyCodes"
+            (matChipInputTokenEnd)="addSkill($event, 'required')"
+          />
+        </mat-form-field>
+
+        <!-- Preferred Skills -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Preferred Skills</mat-label>
+          <mat-chip-grid #preferredChipGrid aria-label="Preferred skills">
+            @for (skill of preferredSkills; track skill) {
+              <mat-chip-row (removed)="removeSkill(skill, 'preferred')">
+                {{ skill }}
+                <button matChipRemove aria-label="Remove skill">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+          </mat-chip-grid>
+          <input
+            placeholder="Add preferred skill..."
+            [matChipInputFor]="preferredChipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeyCodes"
+            (matChipInputTokenEnd)="addSkill($event, 'preferred')"
+          />
+        </mat-form-field>
+
+        <!-- Keywords -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Keywords</mat-label>
+          <mat-chip-grid #keywordsChipGrid aria-label="Keywords">
+            @for (keyword of keywords; track keyword) {
+              <mat-chip-row (removed)="removeSkill(keyword, 'keywords')">
+                {{ keyword }}
+                <button matChipRemove aria-label="Remove keyword">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+          </mat-chip-grid>
+          <input
+            placeholder="Add keyword..."
+            [matChipInputFor]="keywordsChipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeyCodes"
+            (matChipInputTokenEnd)="addSkill($event, 'keywords')"
+          />
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Education</mat-label>
+            <input matInput formControlName="education" placeholder="e.g., B.Tech/B.E." />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Interview Workflow</mat-label>
+            <mat-select formControlName="interviewWorkflowId">
+              <mat-option [value]="null">Default</mat-option>
+              @for (wf of workflows(); track wf.id) {
+                <mat-option [value]="wf.id">{{ wf.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- Certifications -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Certifications</mat-label>
+          <mat-chip-grid #certChipGrid aria-label="Certifications">
+            @for (cert of certifications; track cert) {
+              <mat-chip-row (removed)="removeSkill(cert, 'certifications')">
+                {{ cert }}
+                <button matChipRemove aria-label="Remove certification">
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip-row>
+            }
+          </mat-chip-grid>
+          <input
+            placeholder="Add certification..."
+            [matChipInputFor]="certChipGrid"
+            [matChipInputSeparatorKeyCodes]="separatorKeyCodes"
+            (matChipInputTokenEnd)="addSkill($event, 'certifications')"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Minimum AI Match Score (%)</mat-label>
+          <input matInput type="number" formControlName="minimumMatchScore" min="0" max="100" />
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button routerLink="/jobs" type="button">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading()">
+            {{ isEditMode() ? 'Update Job' : 'Create Job' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

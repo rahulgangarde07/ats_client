@@ -1,0 +1,107 @@
+<div class="analysis-container">
+  <h2>AI Resume Analysis</h2>
+
+  <!-- Filters -->
+  <mat-card class="filter-card">
+    <div class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Job</mat-label>
+        <mat-select [(value)]="selectedJobId" (selectionChange)="applyFilters()">
+          <mat-option [value]="null">All Jobs</mat-option>
+          @for (job of jobs(); track job.id) {
+            <mat-option [value]="job.id">{{ job.title }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Min Score</mat-label>
+        <input matInput type="number" [(ngModel)]="matchScoreMin" min="0" max="100" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max Score</mat-label>
+        <input matInput type="number" [(ngModel)]="matchScoreMax" min="0" max="100" />
+      </mat-form-field>
+
+      <button mat-raised-button (click)="applyFilters()">Apply</button>
+    </div>
+  </mat-card>
+
+  <!-- Analysis Cards -->
+  @for (a of analyses(); track a.id) {
+    <mat-card class="analysis-card">
+      <mat-card-content>
+        <div class="card-header">
+          <div class="candidate-info">
+            <h3>
+              <a [routerLink]="['/candidates', a.candidateId]">{{ a.candidateName }}</a>
+            </h3>
+            <div class="meta">
+              <span>{{ a.email }}</span>
+              <span>{{ a.totalExperience }} yrs experience</span>
+              <span>{{ a.currentRole }}</span>
+            </div>
+          </div>
+          <span class="score-badge" [style.background]="getScoreColor(a.overallMatch)">
+            {{ a.overallMatch }}%
+          </span>
+        </div>
+
+        <div class="score-breakdown">
+          <div class="score-item">
+            <span class="score-label">Skills Match</span>
+            <mat-progress-bar mode="determinate" [value]="a.skillMatch" color="primary"></mat-progress-bar>
+            <span class="score-value">{{ a.skillMatch }}%</span>
+          </div>
+          <div class="score-item">
+            <span class="score-label">Experience Match</span>
+            <mat-progress-bar mode="determinate" [value]="a.experienceMatch" color="accent"></mat-progress-bar>
+            <span class="score-value">{{ a.experienceMatch }}%</span>
+          </div>
+          <div class="score-item">
+            <span class="score-label">Semantic Match</span>
+            <mat-progress-bar mode="determinate" [value]="a.semanticMatch" color="primary"></mat-progress-bar>
+            <span class="score-value">{{ a.semanticMatch }}%</span>
+          </div>
+        </div>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Detailed Analysis</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <h4>Matching Skills</h4>
+          <mat-chip-set aria-label="Matching skills">
+            @for (skill of a.matchingSkills; track skill) {
+              <mat-chip highlighted>{{ skill }}</mat-chip>
+            }
+          </mat-chip-set>
+
+          <h4>Missing Skills</h4>
+          <mat-chip-set aria-label="Missing skills">
+            @for (skill of a.missingSkills; track skill) {
+              <mat-chip>{{ skill }}</mat-chip>
+            }
+          </mat-chip-set>
+
+          <h4>AI Summary</h4>
+          <p class="ai-summary">{{ a.aiSummary }}</p>
+
+          <h4>Recommendation</h4>
+          <p class="recommendation">{{ a.recommendation }}</p>
+        </mat-expansion-panel>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <mat-paginator
+    [length]="total()"
+    [pageSize]="pageSize"
+    [pageIndex]="pageIndex"
+    [pageSizeOptions]="[5, 10, 25]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons
+    aria-label="Analysis pagination"
+  ></mat-paginator>
+</div>

@@ -1,0 +1,18 @@
+.workflow-container {
+  .page-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+    h2 { font-size: 24px; font-weight: 500; margin: 0; }
+  }
+}
+.form-card { margin-bottom: 24px; }
+h3 { font-size: 16px; font-weight: 500; margin: 16px 0 12px; }
+.form-row { display: flex; gap: 16px; flex-wrap: wrap; mat-form-field { flex: 1; min-width: 150px; } }
+.full-width { width: 100%; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.rule-card { margin: 12px 0; padding: 12px; background: #fafafa; }
+.rule-header { display: flex; justify-content: space-between; align-items: center; font-weight: 500; margin-bottom: 8px; }
+.rule-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #eee; }
+  th { font-size: 12px; color: #666; text-transform: uppercase; }
+}

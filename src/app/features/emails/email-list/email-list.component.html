@@ -1,0 +1,93 @@
+<div class="email-list-container">
+  <div class="page-header">
+    <h2>Email Drafts</h2>
+  </div>
+
+  <mat-card class="filter-card">
+    <div class="filters-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+        <mat-select [(value)]="typeFilter" (selectionChange)="applyFilters()">
+          <mat-option value="">All</mat-option>
+          @for (type of [EmailType.TechnicalInterview, EmailType.ManagerInterview, EmailType.HRInterview, EmailType.Rejection, EmailType.Shortlisted, EmailType.Selected, EmailType.Reschedule]; track type) {
+            <mat-option [value]="type">{{ type }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select [(value)]="statusFilter" (selectionChange)="applyFilters()">
+          <mat-option value="">All</mat-option>
+          <mat-option [value]="EmailStatus.Draft">Draft</mat-option>
+          <mat-option [value]="EmailStatus.Approved">Approved</mat-option>
+          <mat-option [value]="EmailStatus.Sent">Sent</mat-option>
+          <mat-option [value]="EmailStatus.Failed">Failed</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-card>
+
+  <mat-card>
+    <table mat-table [dataSource]="emails()" class="full-width" aria-label="Email drafts">
+      <ng-container matColumnDef="candidate">
+        <th mat-header-cell *matHeaderCellDef>Candidate</th>
+        <td mat-cell *matCellDef="let e">{{ e.candidateName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <td mat-cell *matCellDef="let e">{{ e.type }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="subject">
+        <th mat-header-cell *matHeaderCellDef>Subject</th>
+        <td mat-cell *matCellDef="let e">{{ e.subject }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let e">
+          <mat-chip [color]="getStatusColor(e.status)">{{ e.status }}</mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Created</th>
+        <td mat-cell *matCellDef="let e">{{ e.createdAt | date:'medium' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let e">
+          <button mat-icon-button (click)="previewEmail(e)" aria-label="Preview">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          @if (e.status === EmailStatus.Draft) {
+            <button mat-icon-button (click)="approveEmail(e)" aria-label="Approve">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          }
+          @if (e.status === EmailStatus.Approved) {
+            <button mat-icon-button (click)="sendEmail(e)" aria-label="Send">
+              <mat-icon>send</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [pageSizeOptions]="[10, 25]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons
+      aria-label="Email pagination"
+    ></mat-paginator>
+  </mat-card>
+</div>

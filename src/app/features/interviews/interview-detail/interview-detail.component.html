@@ -1,0 +1,92 @@
+@if (interview(); as i) {
+<div class="interview-detail-container">
+  <h2>Interview Details</h2>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Candidate</span>
+          <span class="value">{{ i.candidateName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Job</span>
+          <span class="value">{{ i.jobTitle }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Round</span>
+          <span class="value">{{ i.round }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Interviewer</span>
+          <span class="value">{{ i.interviewerName }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Date</span>
+          <span class="value">{{ i.date | date:'mediumDate' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Time</span>
+          <span class="value">{{ i.startTime }} - {{ i.endTime }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Type</span>
+          <span class="value">{{ i.interviewType }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status</span>
+          <span class="value">{{ i.status }}</span>
+        </div>
+      </div>
+
+      @if (i.meetingLink) {
+        <mat-divider class="divider"></mat-divider>
+        <p><strong>Meeting Link:</strong> <a [href]="i.meetingLink" target="_blank">{{ i.meetingLink }}</a></p>
+      }
+
+      @if (i.notes) {
+        <p><strong>Notes:</strong> {{ i.notes }}</p>
+      }
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-raised-button color="primary" [routerLink]="['/interviews', i.id, 'feedback']">
+        <mat-icon>rate_review</mat-icon> Submit Feedback
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- AI Questions -->
+  <mat-card style="margin-top: 16px;">
+    <mat-card-header>
+      <mat-card-title>AI Interview Questions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (questions().length === 0) {
+        <p>No questions generated yet.</p>
+        <button mat-raised-button (click)="generateQuestions()">
+          <mat-icon>auto_awesome</mat-icon> Generate Questions
+        </button>
+      } @else {
+        <div class="questions-list">
+          @for (q of questions(); track q.id) {
+            <div class="question-item" [class.asked]="q.isAsked">
+              <div class="question-content">
+                <span class="q-text">{{ q.question }}</span>
+                <div class="q-meta">
+                  <mat-chip>{{ q.category }}</mat-chip>
+                  <mat-chip>{{ q.difficulty }}</mat-chip>
+                </div>
+              </div>
+              @if (!q.isAsked) {
+                <button mat-icon-button (click)="markAsAsked(q)" aria-label="Mark as asked">
+                  <mat-icon>check</mat-icon>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
+}

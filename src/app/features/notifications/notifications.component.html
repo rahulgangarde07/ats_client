@@ -1,0 +1,33 @@
+<div class="notifications-container">
+  <div class="page-header">
+    <h2>Notifications</h2>
+    <button mat-button (click)="markAllAsRead()">
+      <mat-icon>done_all</mat-icon> Mark All Read
+    </button>
+  </div>
+
+  <mat-card>
+    <mat-list>
+      @for (n of notifications(); track n.id) {
+        <mat-list-item
+          [class.unread]="!n.isRead"
+          (click)="markAsRead(n)"
+          role="button"
+        >
+          <mat-icon matListItemIcon>{{ getIcon(n.type) }}</mat-icon>
+          <span matListItemTitle>{{ n.title }}</span>
+          <span matListItemLine>{{ n.message }}</span>
+          <span matListItemMeta>{{ n.createdAt | date:'short' }}</span>
+        </mat-list-item>
+        <mat-divider></mat-divider>
+      }
+    </mat-list>
+
+    @if (notifications().length === 0 && !isLoading()) {
+      <div class="empty-state">
+        <mat-icon>notifications_none</mat-icon>
+        <p>No notifications</p>
+      </div>
+    }
+  </mat-card>
+</div>
