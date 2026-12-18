@@ -1,0 +1,211 @@
+// ===========================
+// Design tokens
+//
+// Tier 1 - reference tokens (--ref-*): raw palette values, no meaning.
+// Tier 2 - semantic tokens (--ats-*): what components use. Each theme
+//          maps semantic tokens to reference tokens.
+//
+// Components must only use --ats-* tokens. To add a theme, add a
+// `:root.<name>-theme` block that remaps the semantic tokens.
+// ===========================
+
+// ---------- Tier 1: reference ----------
+:root {
+  --ref-white: #ffffff;
+
+  // Light palette: navy, teal, warm sand
+  --ref-navy-900: #17355c;
+  --ref-navy-800: #17355c;
+  --ref-navy-600: #4a6585;
+  --ref-navy-200: #d8e6ef;
+  --ref-teal-700: #176a7d;
+  --ref-teal-600: #1d8299;
+  --ref-teal-500: #1a6a8f;
+  --ref-teal-50: #e3f1f5;
+  --ref-sand-50: #fef9f6;
+  --ref-sand-100: #f9f5f1;
+  --ref-sand-200: #f2e6d8;
+  --ref-sand-300: #e0d2c1;
+  --ref-sand-400: #c9b8a4;
+  --ref-slate-500: #5c6b7e;
+  --ref-slate-400: #8a96a5;
+  --ref-sky-400: #69add6;
+
+  // Dark palette: deep navy, steel blue
+  --ref-night-950: #0b1423;
+  --ref-night-900: #0d1a2d;
+  --ref-night-850: #111d33;
+  --ref-night-800: #142841;
+  --ref-night-750: #1a3150;
+  --ref-night-700: #263c59;
+  --ref-night-600: #35507a;
+  --ref-steel-100: #e0ebf7;
+  --ref-steel-150: #dce8f5;
+  --ref-steel-300: #a9bbd0;
+  --ref-steel-400: #77a9d4;
+  --ref-steel-500: #6f86a3;
+  --ref-ocean-700: #175772;
+  --ref-ocean-600: #227c97;
+  --ref-ocean-500: #2a90ae;
+  --ref-ocean-300: #4fb3cf;
+  --ref-night-line: #1a2b44;
+
+  // Status
+  --ref-red-500: #f44336;
+  --ref-red-300: #ef9a9a;
+  --ref-green-500: #4caf50;
+  --ref-green-300: #81c784;
+  --ref-blue-500: #2196f3;
+  --ref-orange-500: #ff9800;
+  --ref-pink-a200: #ff4081;
+
+  // Theme-independent
+  --ats-card-radius: 4px;
+  // --ats-sidebar-width: 210px;
+}
+
+// ---------- Tier 2: semantic, light (default) ----------
+:root,
+:root.light-theme {
+  color-scheme: light;
+
+  // Surfaces
+  --ats-content-bg: var(--ref-sand-100);
+  --ats-surface: var(--ref-white);
+  --ats-surface-alt: var(--ref-sand-50);
+  --ats-card-bg: var(--ref-white);
+  --ats-card-border: var(--ref-sand-200);
+  --ats-header-bg: var(--ref-sand-50);
+  --ats-table-header-bg: var(--ref-sand-50);
+  --ats-table-hover: var(--ref-sand-100);
+  --ats-input-bg: var(--ref-white);
+
+  // Text
+  --ats-text-primary: var(--ref-navy-800);
+  --ats-text-secondary: var(--ref-slate-500);
+  --ats-text-muted: var(--ref-slate-400);
+  --ats-header-text: var(--ref-navy-800);
+  --ats-header-icon: var(--ref-navy-600);
+
+  // Borders
+  --ats-divider: var(--ref-sand-200);
+  --ats-input-border: var(--ref-sand-300);
+  --ats-input-focus-border: var(--ref-teal-600);
+
+  --ats-header-border: var(--ref-sand-200);
+
+  // Sidebar
+  --ats-sidebar-bg: var(--ref-navy-900);
+  --ats-sidebar-border: none;
+  --ats-sidebar-text: var(--ref-navy-200);
+  --ats-sidebar-icon: var(--ref-navy-200);
+  --ats-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --ats-sidebar-hover-text: var(--ref-white);
+  --ats-sidebar-active-bg: var(--ref-teal-500);
+  --ats-sidebar-active-text: var(--ref-white);
+  --ats-sidebar-active-icon: var(--ref-white);
+  --ats-sidebar-active-border: var(--ref-white);
+
+  // Brand and status
+  --ats-primary: var(--ref-teal-600);
+  --ats-primary-hover: var(--ref-teal-700);
+  --ats-primary-light: var(--ref-sand-100);
+  --ats-on-primary: var(--ref-white);
+  --ats-primary-border: transparent;
+  --ats-primary-container: var(--ref-teal-50);
+  --ats-on-primary-container: var(--ref-teal-700);
+  --ats-link: var(--ref-teal-700);
+  --ats-link-hover: var(--ref-navy-900);
+  --ats-accent: var(--ref-sky-400);
+  --ats-warn: var(--ref-red-500);
+  --ats-success: var(--ref-green-500);
+  --ats-info: var(--ref-blue-500);
+  --ats-warning: var(--ref-orange-500);
+  --ats-primary-tint: rgba(29, 130, 153, 0.06);
+  --ats-success-tint: rgba(76, 175, 80, 0.06);
+  --ats-warn-tint: rgba(244, 67, 54, 0.06);
+  --ats-success-bg: #e8f5e9;
+  --ats-warn-bg: #fde8e8;
+
+  // Elevation
+  --ats-header-shadow: 0 1px 3px rgba(30, 58, 95, 0.08);
+  --ats-card-shadow: 0 1px 2px rgba(30, 58, 95, 0.05);
+  --ats-shadow-hover: 0 6px 16px rgba(30, 58, 95, 0.1);
+  --ats-shadow-popup: 0 4px 12px rgba(30, 58, 95, 0.12);
+  --ats-focus-ring: 0 0 0 2px rgba(29, 130, 153, 0.2);
+
+  // Scrollbar
+  --ats-scrollbar-thumb: var(--ref-sand-300);
+  --ats-scrollbar-thumb-hover: var(--ref-sand-400);
+}
+
+// ---------- Tier 2: semantic, dark ----------
+:root.dark-theme {
+  color-scheme: dark;
+
+  // Surfaces
+  --ats-content-bg: var(--ref-night-950);
+  --ats-surface: var(--ref-night-800);
+  --ats-surface-alt: var(--ref-night-750);
+  --ats-card-bg: var(--ref-night-800);
+  --ats-card-border: var(--ref-night-700);
+  --ats-header-bg: var(--ref-night-850);
+  --ats-table-header-bg: var(--ref-night-750);
+  --ats-table-hover: var(--ref-night-750);
+  --ats-input-bg: var(--ref-night-800);
+
+  // Text
+  --ats-text-primary: var(--ref-steel-100);
+  --ats-text-secondary: var(--ref-steel-300);
+  --ats-text-muted: var(--ref-steel-500);
+  --ats-header-text: var(--ref-steel-100);
+  --ats-header-icon: var(--ref-steel-300);
+
+  // Borders
+  --ats-divider: var(--ref-night-700);
+  --ats-input-border: var(--ref-night-600);
+  --ats-input-focus-border: var(--ref-ocean-500);
+
+  --ats-header-border: var(--ref-night-line);
+
+  // Sidebar
+  --ats-sidebar-bg: var(--ref-night-900);
+  --ats-sidebar-border: 1px solid var(--ref-night-line);
+  --ats-sidebar-text: var(--ref-steel-150);
+  --ats-sidebar-icon: var(--ref-steel-400);
+  --ats-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --ats-sidebar-hover-text: var(--ref-white);
+  --ats-sidebar-active-bg: var(--ref-ocean-700);
+  --ats-sidebar-active-text: var(--ref-white);
+  --ats-sidebar-active-icon: var(--ref-white);
+  --ats-sidebar-active-border: var(--ref-white);
+
+  // Brand and status
+  --ats-primary: var(--ref-ocean-600);
+  --ats-primary-hover: var(--ref-ocean-500);
+  --ats-primary-light: var(--ref-night-750);
+  --ats-on-primary: var(--ref-white);
+  --ats-primary-border: rgba(79, 179, 207, 0.45);
+  --ats-primary-container: var(--ref-ocean-700);
+  --ats-on-primary-container: var(--ref-white);
+  --ats-link: var(--ref-ocean-300);
+  --ats-link-hover: var(--ref-steel-100);
+  --ats-warn: var(--ref-red-300);
+  --ats-success: var(--ref-green-300);
+  --ats-primary-tint: rgba(34, 124, 151, 0.12);
+  --ats-success-tint: rgba(129, 199, 132, 0.1);
+  --ats-warn-tint: rgba(239, 154, 154, 0.1);
+  --ats-success-bg: rgba(129, 199, 132, 0.16);
+  --ats-warn-bg: rgba(239, 154, 154, 0.16);
+
+  // Elevation
+  --ats-header-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --ats-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --ats-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --ats-shadow-popup: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --ats-focus-ring: 0 0 0 2px rgba(42, 144, 174, 0.35);
+
+  // Scrollbar
+  --ats-scrollbar-thumb: var(--ref-night-700);
+  --ats-scrollbar-thumb-hover: var(--ref-night-600);
+}

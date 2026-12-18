@@ -1,54 +1,6 @@
 @use '@angular/material' as mat;
+@use './styles/tokens';
 
-// ===========================
-// ATS Platform - ng-matero style theme
-// ===========================
-
-:root {
-  // Header - white with shadow
-  --ats-header-bg: #ffffff;
-  --ats-header-text: #333333;
-  --ats-header-icon: #616161;
-  --ats-header-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
-
-  // Sidebar - indigo/dark blue
-  --ats-sidebar-bg: #3f51b5;
-  --ats-sidebar-text: rgba(255, 255, 255, 0.85);
-  --ats-sidebar-hover: rgba(255, 255, 255, 0.12);
-  --ats-sidebar-active-bg: rgba(255, 255, 255, 0.2);
-  --ats-sidebar-active-text: #ffffff;
-  --ats-sidebar-active-border: #ffffff;
-  --ats-sidebar-icon: rgba(255, 255, 255, 0.7);
-
-  // Primary / Accents
-  --ats-primary: #3f51b5;
-  --ats-primary-hover: #303f9f;
-  --ats-primary-light: #c5cae9;
-  --ats-accent: #ff4081;
-  --ats-warn: #f44336;
-  --ats-success: #4caf50;
-  --ats-info: #2196f3;
-  --ats-warning: #ff9800;
-
-  // Content
-  --ats-content-bg: #f5f5f5;
-  --ats-card-bg: #ffffff;
-  --ats-card-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-  --ats-card-radius: 4px;
-
-  // Text
-  --ats-text-primary: rgba(0, 0, 0, 0.87);
-  --ats-text-secondary: rgba(0, 0, 0, 0.54);
-  --ats-text-muted: rgba(0, 0, 0, 0.38);
-
-  // Misc
-  --ats-divider: rgba(0, 0, 0, 0.12);
-  --ats-input-bg: #ffffff;
-  --ats-input-border: rgba(0, 0, 0, 0.23);
-  --ats-input-focus-border: #3f51b5;
-  --ats-table-hover: #eeeeee;
-  --ats-table-header-bg: #fafafa;
-}
 
 // ===========================
 // Base
@@ -67,40 +19,69 @@ html, body {
 html {
   @include mat.theme((
     color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$rose-palette,
+      theme-type: color-scheme,
+      primary: mat.$cyan-palette,
+      tertiary: mat.$azure-palette,
     ),
     typography: Roboto,
     density: 0,
   ));
+
+  // Map Material system colours to ATS tokens so every Material
+  // component (buttons, inputs, menus, dialogs, chips...) follows the theme.
+  --mat-sys-primary: var(--ats-primary);
+  --mat-sys-on-primary: var(--ats-on-primary);
+  --mat-sys-primary-container: var(--ats-primary-container);
+  --mat-sys-on-primary-container: var(--ats-on-primary-container);
+  --mat-sys-secondary-container: var(--ats-primary-container);
+  --mat-sys-on-secondary-container: var(--ats-on-primary-container);
+  --mat-sys-error: var(--ats-warn);
+  --mat-sys-background: var(--ats-content-bg);
+  --mat-sys-on-background: var(--ats-text-primary);
+  --mat-sys-surface: var(--ats-surface);
+  --mat-sys-surface-container-lowest: var(--ats-card-bg);
+  --mat-sys-surface-container-low: var(--ats-card-bg);
+  --mat-sys-surface-container: var(--ats-surface);
+  --mat-sys-surface-container-high: var(--ats-surface);
+  --mat-sys-surface-container-highest: var(--ats-surface-alt);
+  --mat-sys-on-surface: var(--ats-text-primary);
+  --mat-sys-on-surface-variant: var(--ats-text-secondary);
+  --mat-sys-outline: var(--ats-input-border);
+  --mat-sys-outline-variant: var(--ats-divider);
 }
 
 // ===========================
 // Material overrides
 // ===========================
 mat-card, .mat-mdc-card {
-  --mdc-elevated-card-container-color: var(--ats-card-bg);
+  --mat-card-elevated-container-color: var(--ats-card-bg);
   border-radius: var(--ats-card-radius) !important;
   box-shadow: var(--ats-card-shadow) !important;
+  border: 1px solid var(--ats-card-border);
   color: var(--ats-text-primary);
 }
 
 .mat-mdc-raised-button.mat-primary,
 .mat-mdc-unelevated-button.mat-primary {
-  --mdc-filled-button-container-color: var(--ats-primary);
-  --mdc-filled-button-label-text-color: #ffffff;
+  --mat-button-filled-container-color: var(--ats-primary);
+  --mat-button-filled-label-text-color: var(--ats-on-primary);
+  --mat-button-protected-container-color: var(--ats-primary);
+  --mat-button-protected-label-text-color: var(--ats-on-primary);
+  border: 1px solid var(--ats-primary-border);
 
   &:hover {
-    --mdc-filled-button-container-color: var(--ats-primary-hover);
+    --mat-button-filled-container-color: var(--ats-primary-hover);
+    --mat-button-protected-container-color: var(--ats-primary-hover);
   }
 }
 
 .mat-mdc-form-field {
-  --mdc-outlined-text-field-outline-color: var(--ats-input-border);
-  --mdc-outlined-text-field-hover-outline-color: var(--ats-text-secondary);
-  --mdc-outlined-text-field-focus-outline-color: var(--ats-input-focus-border);
-  --mdc-outlined-text-field-input-text-color: var(--ats-text-primary);
-  --mdc-outlined-text-field-label-text-color: var(--ats-text-secondary);
+  --mat-form-field-outlined-outline-color: var(--ats-input-border);
+  --mat-form-field-outlined-hover-outline-color: var(--ats-text-secondary);
+  --mat-form-field-outlined-focus-outline-color: var(--ats-input-focus-border);
+  --mat-form-field-outlined-input-text-color: var(--ats-text-primary);
+  --mat-form-field-outlined-label-text-color: var(--ats-text-secondary);
+  --mat-form-field-outlined-focus-label-text-color: var(--ats-input-focus-border);
 }
 
 .mat-mdc-header-cell {
@@ -124,8 +105,8 @@ mat-card, .mat-mdc-card {
 }
 
 .error-snackbar {
-  --mdc-snackbar-container-color: var(--ats-warn);
-  --mdc-snackbar-supporting-text-color: white;
+  --mat-snack-bar-container-color: var(--ats-warn);
+  --mat-snack-bar-supporting-text-color: white;
 }
 
 *:focus-visible {
@@ -142,20 +123,20 @@ mat-card, .mat-mdc-card {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
+  background: var(--ats-scrollbar-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9e9e9e;
+  background: var(--ats-scrollbar-thumb-hover);
 }
 
 a {
-  color: var(--ats-primary);
+  color: var(--ats-link);
   text-decoration: none;
 
   &:hover {
-    color: var(--ats-primary-hover);
+    color: var(--ats-link-hover);
   }
 }
 

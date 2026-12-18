@@ -18,6 +18,7 @@ import { SearchService } from '../core/services/search.service';
 import { UserRole, GlobalSearchResult } from '../core/models';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of } from 'rxjs';
 import { Router } from '@angular/router';
+import { ThemeService } from '../core/services/theme.service';
 
 interface NavItem {
   label: string;
@@ -65,6 +66,7 @@ export class LayoutComponent {
     readonly authService: AuthService,
     readonly notificationService: NotificationService,
     readonly loadingService: LoadingService,
+    readonly themeService: ThemeService,
     private readonly searchService: SearchService,
     private readonly breakpointObserver: BreakpointObserver,
     private readonly router: Router

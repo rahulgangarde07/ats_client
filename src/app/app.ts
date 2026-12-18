@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ThemeService } from './core/services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -8,4 +9,7 @@ import { RouterOutlet } from '@angular/router';
   template: '<router-outlet></router-outlet>',
   styles: [':host { display: block; height: 100%; }']
 })
-export class App {}
+export class App {
+  // Instantiated at the root so the saved theme applies on every page, including login.
+  constructor(_theme: ThemeService) {}
+}

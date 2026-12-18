@@ -10,8 +10,9 @@ export class ThemeService {
   constructor() {
     effect(() => {
       const theme = this.currentTheme();
-      document.body.classList.remove('light-theme', 'dark-theme');
-      document.body.classList.add(`${theme}-theme`);
+      const root = document.documentElement;
+      root.classList.remove('light-theme', 'dark-theme');
+      root.classList.add(`${theme}-theme`);
       localStorage.setItem(this.STORAGE_KEY, theme);
     });
   }

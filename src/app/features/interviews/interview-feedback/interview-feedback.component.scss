@@ -12,12 +12,12 @@
   .slider-value { min-width: 40px; font-weight: 600; text-align: right; }
 }
 .calculated-score {
-  text-align: center; padding: 24px; background: #f5f5f5; border-radius: 12px; margin: 24px 0;
+  text-align: center; padding: 24px; background: var(--ats-surface-alt); border-radius: 12px; margin: 24px 0;
   .score-value { font-size: 48px; font-weight: 700; }
-  .score-label { font-size: 14px; color: #666; display: block; margin-top: 8px; }
+  .score-label { font-size: 14px; color: var(--ats-text-secondary); display: block; margin-top: 8px; }
 }
 .result-card {
   text-align: center; padding: 32px;
-  .result-score { font-size: 48px; font-weight: 700; color: #4caf50; }
+  .result-score { font-size: 48px; font-weight: 700; color: var(--ats-success); }
   .next-action { margin-top: 12px; font-size: 18px; font-weight: 500; }
 }

@@ -2,5 +2,5 @@
   max-width: 800px;
   .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; h2 { margin: 0; font-size: 24px; font-weight: 500; } }
 }
-.unread { background: rgba(63, 81, 181, 0.05); font-weight: 500; }
-.empty-state { text-align: center; padding: 48px; color: #999; mat-icon { font-size: 48px; width: 48px; height: 48px; } }
+.unread { background: var(--ats-primary-tint); font-weight: 500; }
+.empty-state { text-align: center; padding: 48px; color: var(--ats-text-muted); mat-icon { font-size: 48px; width: 48px; height: 48px; } }

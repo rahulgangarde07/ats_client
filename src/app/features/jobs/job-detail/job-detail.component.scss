@@ -12,7 +12,7 @@
     }
 
     .subtitle {
-      color: #666;
+      color: var(--ats-text-secondary);
       margin-top: 4px;
     }
 
@@ -39,7 +39,7 @@
 
     .label {
       font-size: 12px;
-      color: #666;
+      color: var(--ats-text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
